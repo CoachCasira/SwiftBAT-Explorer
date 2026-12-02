@@ -18,6 +18,8 @@ import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
@@ -262,6 +264,14 @@ public final class SkyMapPage extends BorderPane {
         Node redshiftControl = compactRedshiftRadios();
         Button reset = UiFactory.button("Reset", "ghost-button");
         reset.setOnAction(event -> resetFilters());
+        search.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
+            boolean delete = event.getCode() == KeyCode.BACK_SPACE || event.getCode() == KeyCode.DELETE;
+            if (delete && search.getSelection().getLength() == search.getLength()) {
+                search.setText(GrbSearchAssist.PREFIX);
+                search.positionCaret(GrbSearchAssist.PREFIX.length());
+                event.consume();
+            }
+        });
         search.setOnAction(event -> {
             filterDebounce.stop();
             applyFilters();
